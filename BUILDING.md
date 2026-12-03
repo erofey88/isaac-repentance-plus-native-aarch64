@@ -90,7 +90,8 @@ cannot work.
 
 ## 2. Full build
 
-From the repository root:
+From `sources\isaac-switch-native` (the project root inside this source
+release):
 
 ```bat
 build.cmd --game "D:\SteamLibrary\steamapps\common\The Binding of Isaac Rebirth"

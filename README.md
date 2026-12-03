@@ -87,7 +87,8 @@ See [BUILDING.md](BUILDING.md). In short, you need:
 - a legally obtained DRM-free x86-64 executable image of that exact version;
 - Windows 10/11 x64, 16 GB of RAM and about 10 GB of free disk.
 
-Then run, from the repository root:
+Then run, from `sources\isaac-switch-native` (the project root inside this
+source release):
 
 ```bat
 build.cmd --game "D:\SteamLibrary\steamapps\common\The Binding of Isaac Rebirth"

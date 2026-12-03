@@ -1,6 +1,6 @@
-# Build the dArkOS / AISLPC RG52 Mini port.  This is the older entry point,
+# Build the dArkOS / ArkOS port.  This is the older entry point,
 # kept for its named parameters; it now runs the same autopilot as
-# build-rg52.cmd.  That autopilot fetches whatever is missing -- Python, the
+# build.cmd.  That autopilot fetches whatever is missing -- Python, the
 # Python packages, Zig, Git and GNU patch, the upstream sources, Lua 5.3.3 and
 # the arm64 Debian libraries -- into .tools (or ISAAC_TOOLS), so no Ghidra,
 # Emscripten, Docker or WSL is needed any more.
@@ -30,7 +30,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 $Repo = Split-Path -Parent $PSScriptRoot
-$Launcher = Join-Path $Repo "build-rg52.cmd"
+$Launcher = Join-Path $Repo "build.cmd"
 $arguments = @()
 if ($Game)     { $arguments += @("--game", $Game) }
 if ($Exe)      { $arguments += @("--exe", $Exe) }
@@ -41,6 +41,6 @@ if ($Jobs -gt 0) { $arguments += @("--jobs", "$Jobs") }
 if ($CheckOnly) { $arguments += "--check-only" }
 if ($Refresh)   { $arguments += "--refresh" }
 
-$env:RG52_NO_PAUSE = "1"
+$env:ISAAC_NO_PAUSE = "1"
 & $Launcher @arguments
 exit $LASTEXITCODE

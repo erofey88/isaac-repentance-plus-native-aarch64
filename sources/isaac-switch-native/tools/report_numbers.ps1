@@ -1,8 +1,8 @@
-﻿$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Stop'
 $root = 'D:\aZATI\AI\chats\project1'
 $dists = @(
-  "$root\dist_darkos_rg52mini",
-  "$root\isaac-switch-native\dist_darkos_rg52mini"
+  "$root\dist_aarch64",
+  "$root\isaac-switch-native\dist_aarch64"
 )
 $sd = "$root\isaac-build-rg52\out\sd-card"
 function Get-Hash($p) { if (Test-Path $p) { (Get-FileHash $p -Algorithm SHA256).Hash.ToLower() } else { 'MISSING' } }
@@ -34,8 +34,8 @@ foreach ($d in $dists) {
 "=== tolerances: every size/hash token found in docs ==="
 $docs = @(
   "$root\isaac-switch-native\РЈРЎРўРђРќРћР’РљРђ-NA-KARTU.md",
-  "$root\dist_darkos_rg52mini\РЈРЎРўРђРќРћР’РљРђ.txt",
-  "$root\isaac-switch-native\dist_darkos_rg52mini\РЈРЎРўРђРќРћР’РљРђ.txt",
+  "$root\dist_aarch64\РЈРЎРўРђРќРћР’РљРђ.txt",
+  "$root\isaac-switch-native\dist_aarch64\РЈРЎРўРђРќРћР’РљРђ.txt",
   "$sd\ports\isaac-repentance\README.txt"
 )
 foreach ($f in $docs) {

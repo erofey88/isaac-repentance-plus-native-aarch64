@@ -1,8 +1,10 @@
-# BUILDING.md - reproducing the RG52 Mini build
+# BUILDING.md - reproducing the aarch64 Linux build
 
 This guide builds the aarch64 port from a legally obtained copy of the game.
-The one-command path was verified on Windows 11 on 3 December 2026; the
-result was installed and run on the device.
+The one-command path was verified on Windows 11 on 3 December 2026; the result
+was installed and run on an **AISLPC RG52 Mini**, which is the only device
+tested so far. Other aarch64 Linux handhelds that meet the requirements should
+work; see [COMPATIBILITY.md](COMPATIBILITY.md).
 
 The result is:
 
@@ -37,6 +39,7 @@ writes, not against the number above.
 | Disk | about 10 GB free for the work folder and the tools |
 | Game | your own copy of The Binding of Isaac: Rebirth with every DLC up to Repentance+, v1.9.7.20, Steam build 26934614 |
 | Input executable | a legally obtained DRM-free x86-64 executable image of that version, 9,349,632 bytes, SHA-256 `B29CE1C1929FA263E492ED4131416F43253B71428693C59BB52926785FD79ACE` |
+| Device | aarch64 Linux, glibc >= 2.29, SDL2 with KMSDRM, EGL + OpenGL ES 3.0, ALSA, about 1.2 GB free on the card, 2 GB RAM recommended |
 
 This project does not include and does not describe any tool for removing
 copy protection. Use a DRM-free copy you obtained legitimately, or get
@@ -90,7 +93,7 @@ cannot work.
 From the repository root:
 
 ```bat
-build-rg52.cmd --game "D:\SteamLibrary\steamapps\common\The Binding of Isaac Rebirth"
+build.cmd --game "D:\SteamLibrary\steamapps\common\The Binding of Isaac Rebirth"
 ```
 
 Without `--game` it searches the Steam libraries, including other drives. The
@@ -102,7 +105,7 @@ first run downloads the tools into `.tools\` and reuses them afterwards.
 | `--exe D:\...` | the unpacked PE, if it is not found next to the game folder |
 | `--check-only` | check the game, image, disk and memory, download missing tools, build nothing |
 | `--work D:\...` | the build folder (default `..\isaac-build`; an interrupted run continues here) |
-| `--dist D:\...` | where the card folder goes (default `dist_darkos_rg52mini`) |
+| `--dist D:\...` | where the card folder goes (default `dist_aarch64`) |
 | `--tools D:\...` | where downloads and tools live (default `.tools`) |
 | `--upstream D:\...` | use an existing upstream checkout instead of cloning |
 | `--jobs N` | parallel jobs (default: as memory allows) |
@@ -136,7 +139,7 @@ the launcher in LF, the game files under `guest/` and `SHA256SUMS.txt`.
 ## 3. Check the result
 
 ```powershell
-$d = ".\dist_darkos_rg52mini"
+$d = ".\dist_aarch64"
 Get-FileHash "$d\ports\isaac-repentance\isaac.aarch64" -Algorithm SHA256
 (Get-Item "$d\ports\isaac-repentance\isaac.aarch64").Length
 Get-ChildItem "$d\ports\isaac-repentance\libs.aarch64"
@@ -167,8 +170,7 @@ copy on the card.
 
 ## 4. To the card
 
-Copy the contents of `dist_darkos_rg52mini\` to the root of the card's ROMs
-partition:
+Copy the contents of `dist_aarch64\` to the root of the card's ROMs partition:
 
 ```
 /roms/ports/IsaacRepentance.sh

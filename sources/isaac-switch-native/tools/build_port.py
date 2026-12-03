@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Automatic dArkOS / AISLPC RG52 Mini build of the native Isaac port.
+"""Automatic aarch64 Linux build of the native Isaac port.
 
 Give it your own copy of the game and it does everything else: it verifies the
 executable, downloads the tools it is missing (Python packages, Zig, Git and
 GNU patch, the upstream sources, Lua 5.3.3, the arm64 Debian libraries),
 rebuilds the game, and lays out the finished PortMaster folder.
 
-    build-rg52.cmd --game "D:\\SteamLibrary\\steamapps\\common\\The Binding of Isaac Rebirth"
+    build.cmd --game "D:\\SteamLibrary\\steamapps\\common\\The Binding of Isaac Rebirth"
 
 or, with a Python 3.12-3.14 that has pip:
 
-    python tools/rg52_build.py --game "<game folder>"
+    python tools/build_port.py --game "<game folder>"
 
 What it needs from you: the game folder and, inside it, the *unpacked* Windows
 PE image `isaac-ng.exe.unpacked.exe` of a version listed in host/versions/
@@ -197,7 +197,7 @@ def download(url: str, dest: Path, sha256: str, size: int = 0) -> Path:
         try:
             log("  downloading %s%s" % (url.split("/")[-1],
                                         " (%.0f MiB)" % (size / 1024 ** 2) if size else ""))
-            req = urllib.request.Request(url, headers={"User-Agent": "rg52-build/1"})
+            req = urllib.request.Request(url, headers={"User-Agent": "isaac-port-build/1"})
             with urllib.request.urlopen(req, timeout=60) as r, open(part, "wb") as f:
                 total = int(r.headers.get("Content-Length") or 0)
                 done = 0
@@ -329,7 +329,7 @@ def find_game(explicit: Path | None) -> Path:
     raise InputError(
         "'The Binding of Isaac Rebirth' was not found in any Steam library.\n"
         "Pass the folder explicitly:\n"
-        "  build-rg52.cmd --game \"D:\\SteamLibrary\\steamapps\\common\\The Binding of Isaac Rebirth\"")
+        "  build.cmd --game \"D:\\SteamLibrary\\steamapps\\common\\The Binding of Isaac Rebirth\"")
 
 
 def supported_versions() -> dict[str, dict]:
@@ -689,7 +689,7 @@ def report(dist: Path, elf: Path) -> None:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(
-        description="Build the dArkOS RG52 Mini Isaac port from your own game copy.",
+        description="Build the aarch64 Linux Isaac port from your own game copy.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="Everything except the game is downloaded into --tools on the first run.")
     ap.add_argument("--game", type=Path, help="the game folder (default: find it in Steam's libraries)")
@@ -700,7 +700,7 @@ def main(argv=None) -> int:
                     help="an existing checkout of the pinned upstream commit (default: <tools>\\upstream)")
     ap.add_argument("--work", type=Path, default=REPO.parent / "isaac-build",
                     help="the build's work folder (default: %(default)s)")
-    ap.add_argument("--dist", type=Path, default=REPO / "dist_darkos_rg52mini",
+    ap.add_argument("--dist", type=Path, default=REPO / "dist_aarch64",
                     help="the finished card folder (default: %(default)s)")
     ap.add_argument("--jobs", type=int, help="parallel jobs (default: as memory allows)")
     ap.add_argument("--check-only", action="store_true", help="check the input and stop")
@@ -712,7 +712,7 @@ def main(argv=None) -> int:
 
     if sys.version_info[:2] not in ((3, 12), (3, 13), (3, 14)):
         log("error: this needs Python 3.12-3.14 (pypcode 4.0.1 publishes a")
-        log("       wheel per version).  Run build-rg52.cmd, which fetches one.")
+        log("       wheel per version).  Run build.cmd, which fetches one.")
         return 2
     if os.name != "nt":
         log("error: this autopilot is for Windows.  On Linux/Docker use tools/build_darkos.sh.")

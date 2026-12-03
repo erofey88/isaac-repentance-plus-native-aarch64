@@ -1,17 +1,22 @@
-# The Binding of Isaac: Repentance+ - native aarch64 port
+# The Binding of Isaac: Repentance+ - native aarch64 Linux port
 
-For the AISLPC RG52 Mini (RK3562, dArkOS).
+For aarch64 Linux handhelds that run PortMaster-style ports (dArkOS, ArkOS,
+muOS, JELOS and similar), with KMSDRM and OpenGL ES 3.0.
 
-Source release v1.1, 3 December 2026. Game version 1.9.7.20.
+**Tested only on the AISLPC RG52 Mini so far.** The port should work on other
+aarch64 devices that meet the requirements, but none of them has been tried;
+see [COMPATIBILITY.md](COMPATIBILITY.md).
 
-This is a source and packaging repository for the RG52 Mini port of
+Source release v1.2, 3 December 2026. Game version 1.9.7.20.
+
+This is a source and packaging repository for the aarch64 Linux port of
 **The Binding of Isaac: Repentance+** (PC v1.9.7.20). The game's own x86-64
 executable is statically recompiled to C and then compiled for aarch64 with
 SDL2, OpenGL ES 3.0 and OpenAL Soft. There is no x86 emulator inside: game
 logic, the Lua modding layer, audio, saves and the gamepad all run as native
 ARM code.
 
-The build is automatic: `build-rg52.cmd` needs only your game folder and the
+The build is automatic: `build.cmd` needs only your game folder and the
 DRM-free executable image. It downloads the pinned Python, Zig, Git, the
 upstream sources, Lua and the arm64 libraries, runs the pipeline and leaves a
 card-ready folder.
@@ -31,15 +36,21 @@ The public release is source and packaging: the port's own launcher,
 PortMaster metadata, build scripts and documentation. You need your own copy
 of the game to build a working port.
 
-## Tested on
+## Tested so far
 
-- AISLPC RG52 Mini (RK3562, 4x Cortex-A53, Mali-G52, KMSDRM)
+Only one device has been tested end to end:
+
+- AISLPC RG52 Mini (RK3562, 4x Cortex-A53, Mali-G52, 2 GB RAM, KMSDRM)
 - dArkOS on an EASYROMS card, 1280x720 panel
 - 300-frame acceptance run of the shipped build: 300 frames presented,
   0 GL errors, no crash, launcher exit 0
 - steady state 16.5-17.6 ms per frame (about 57-60 fps) at an internal
   960x540 buffer upscaled to 1280x720, measured over 1800 frames on the
   previous 1.9.7.17 build; the host code path is the same
+
+The hardware requirements and the devices that should work in theory are in
+[COMPATIBILITY.md](COMPATIBILITY.md). That list is an estimate from each
+SoC and firmware, not a test report.
 
 ## Repository layout
 
@@ -54,13 +65,14 @@ packaging/
     cover.png                         text-only cover (no game art)
     licenses/                         GPL-3.0 and library licences
 sources/isaac-switch-native/
-  build-rg52.cmd                      one-command Windows build
-  tools/rg52_build.py                 autopilot: input check, downloads, pipeline
-  host/                               RG52 host code, versions, build scripts
+  build.cmd                           one-command Windows build
+  tools/build_port.py                 autopilot: input check, downloads, pipeline
+  host/                               aarch64 host code, versions, build scripts
   tools/                              Windows/Linux build helpers
   docker/                             reproducible build container
 docs/
-  RG52-NOTES.md                       RG52 performance notes and measurements
+  DEVICE-NOTES.md                     RG52 Mini measurements and settings
+COMPATIBILITY.md                      requirements and devices that should work
 BUILDING.md                           how to reproduce the build
 RELEASE_NOTES.md                      public source release notes
 LICENSE                               GPL-3.0-or-later
@@ -78,7 +90,7 @@ See [BUILDING.md](BUILDING.md). In short, you need:
 Then run, from the repository root:
 
 ```bat
-build-rg52.cmd --game "D:\SteamLibrary\steamapps\common\The Binding of Isaac Rebirth"
+build.cmd --game "D:\SteamLibrary\steamapps\common\The Binding of Isaac Rebirth"
 ```
 
 Everything else is downloaded on the first run. The result is a complete
@@ -129,11 +141,14 @@ launch so it does not grab the device.
 
 ## Performance settings
 
-The defaults are tuned for the RG52 Mini:
+The defaults are tuned for the RG52 Mini; they are environment variables in
+the launcher:
 
 - `ISAAC_NATIVE_VSYNC=0` - no compositor, show the frame as soon as it is ready
-- `ISAAC_NATIVE_GLQ_WINDOW=1` - render thread, about 57 fps instead of 30
-- `ISAAC_NATIVE_SCALE=1.0` - internal 960x540 buffer, upscaled to 1280x720
+- `ISAAC_NATIVE_GLQ=1` - render thread (on by default); `=0` keeps GL on the
+  game thread, about 30 fps instead of 57
+- the internal buffer is fixed at 960x540 and letterboxed to the panel at
+  the screen's KMS resolution
 - `ISAAC_PERF=1`, `ISAAC_PERF_SAMPLES=1` - the launcher writes a per-60-frame
   line to `log.txt` and a sampled `prof.txt`; set both to 0 for a minimal run
 

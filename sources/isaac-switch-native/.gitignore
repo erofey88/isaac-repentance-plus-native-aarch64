@@ -20,11 +20,11 @@ __pycache__/
 sysroot-arm64/
 tools/bin/
 
-# The autopilot's downloads and toolchain (build-rg52.cmd / rg52_build.py):
+# The autopilot's downloads and toolchain (build.cmd / build_port.py):
 # CPython, Zig, PortableGit, the upstream checkout, Lua, the sysroot.
 .tools/
 
 
 # The build output, including the assembled card folder (game data):
-dist_darkos_rg52mini/
+dist_*/
 

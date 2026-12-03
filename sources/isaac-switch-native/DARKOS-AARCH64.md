@@ -1,11 +1,15 @@
-# Порт The Binding of Isaac: Repentance+ для dArkOS / AISLPC RG52 Mini
+# Порт The Binding of Isaac: Repentance+ для aarch64 Linux (dArkOS / ArkOS)
 
-Ветка `darkos-rg52mini`, в неё влит `origin/main` (`66e069c`, система версий и
-NSP-инсталлер). Сборка привязана к **v1.9.7.20** — той, что стоит у вас.
+Ветка `darkos-rg52mini` (имя историческое), в неё влит `origin/main` (`66e069c`,
+система версий и NSP-инсталлер). Сборка привязана к **v1.9.7.20** — той, что
+стоит у вас. Порт рассчитан на aarch64-хендхелды с PortMaster, KMSDRM и
+OpenGL ES 3.0; **проверен пока только на AISLPC RG52 Mini** (RK3562, Mali-G52,
+dArkOS). Остальные устройства из раздела «На чём это должно работать» не
+тестировались.
 
-## Статус: собрано утилитой и проверено на устройстве
+## Статус: собрано утилитой и проверено на RG52 Mini
 
-Полный прогон `build-rg52.cmd` 03.12.2026 (13 мин 10 с): 8 стадий, без Ghidra
+Полный прогон `build.cmd` 03.12.2026 (13 мин 10 с): 8 стадий, без Ghidra
 и Emscripten — список функций версии `1.9.7.20` лежит в репозитории,
 `upstream.patch` правит `pe.py` сам. Готовое дерево — 33 файла, 1 145 740 590
 байт (1 092,7 MiB), 32 строки в `SHA256SUMS.txt`.
@@ -39,9 +43,46 @@ KMSDRM работают.
 вставляя сгенерированные ассеты меню (`page_assets.py`); размер от этого
 меняется на пару килобайт.
 
+## На чём это должно работать
+
+Порт — обычный ELF64 AArch64, а не NRO и не подписанный образ консоли. Ему
+нужны:
+
+- ARMv8-A (AArch64) с CRC32 — сборка идёт с `-mcpu=cortex-a53+crc`;
+- glibc >= 2.29 (в бинарнике только `GLIBC_2.17` и `GLIBC_2.29`), не musl;
+- SDL2 с KMSDRM, EGL и GLES 3.0 из прошивки — SDL2/EGL/GLESv2 в комплект
+  не входят;
+- ALSA, `/dev/dri` и KMS/DRM, без X11 и Wayland;
+- около 1,2 ГБ на карте и желательно 2 ГБ RAM: гость резервирует 768 МиБ
+  heap, в меню RSS был около 0,9–1,0 ГБ.
+
+Экран — любой KMS-режим. Внутри игра рисует 960×540, а `present()` вписывает
+кадр с сохранением 16:9 и чёрными полями. На 4:3 (например, 640×480) это
+будет 640×360 с полями, а не растянутая картинка.
+
+| Класс | Примеры | Ожидание |
+| --- | --- | --- |
+| RK3566/RK3568, 2 ГБ | RG353M/V, RG-ARC-D, Powkiddy X55 | Должно работать: GLES3 и glibc в ArkOS/JELOS/uOS есть |
+| RK3562, 2 ГБ | **AISLPC RG52 Mini** | **Проверено, 300 кадров, 0 ошибок GL** |
+| H700, 1 ГБ | RG35XX H/Plus/Pro, RG40XX H/V, RG CubeXX, RG28XX | GPU и GLES3 есть, но 1 ГБ RAM — главный риск (OOM); поможет zram/swap |
+| RK3326, 1 ГБ | RG351M/P/V, Odroid Go Advance/Super, RGB30, RG503 | То же; производительность ниже |
+| RK3399, 4 ГБ | RG552 | GLES 3.1 есть; зависит от прошивки |
+| A133, PowerVR, 1 ГБ | TrimUI Smart Pro/Brick | GLES 3.2 есть; зависит от блоба и glibc, память на грани |
+| SBC, 2 ГБ+ | Raspberry Pi 4/5, Orange Pi 5, Rock 5 | Mesa/KMSDRM, вероятно заработает; это не хендхелд |
+| Любой SoC с 1 ГБ | многие Powkiddy/Anbernic | Может не хватить памяти: heap 768 МиБ плюс система |
+| glibc < 2.29 или musl | старые прошивки, Alpine | Не запустится |
+| Только GLES 2.0 | Mali-400, PowerVR SGX | Не запустится |
+| Android-хендхелды | Retroid, Ayn Odin | Нужен Linux/chroot: обычный ELF там не стартует |
+| x86 | Steam Deck, ПК | Только через box64/FEX, это не нативная сборка |
+| 32-bit ARM | PS Vita, Miyoo Mini, RG300 | Не запустится |
+| Nintendo Switch | — | Отдельный NRO-профиль, другой артефакт |
+
+Это оценка по SoC и прошивке, а не гарантия. **Проверено только на RG52
+Mini**; на остальных устройствах сборка не запускалась.
+
 ## Установка на карту
 
-Скопируйте **содержимое** `dist_darkos_rg52mini/` в корень карты — туда, где
+Скопируйте **содержимое** `dist_aarch64/` в корень карты — туда, где
 уже лежит `ports/` (на dArkOS это `/roms/ports/`, для второй карты
 `/roms2/ports/`):
 
@@ -95,12 +136,12 @@ Debian bookworm скачиваются при первом запуске в `.t
 
 ```bat
 cd D:\aZATI\AI\chats\project1\isaac-switch-native
-build-rg52.cmd --game "D:\SteamLibrary\steamapps\common\The Binding of Isaac Rebirth"
+build.cmd --game "D:\SteamLibrary\steamapps\common\The Binding of Isaac Rebirth"
 ```
 
 Без `--game` утилита сама ищет игру в библиотеках Steam (в том числе на
 других дисках). В конце она печатает SHA-256 бинарника и складывает готовое
-дерево в `dist_darkos_rg52mini/`, добавив `libs.aarch64/`, проверив ELF,
+дерево в `dist_aarch64/`, добавив `libs.aarch64/`, проверив ELF,
 переведя лаунчер в LF и записав `SHA256SUMS.txt`. Скопируйте содержимое этой
 папки в корень карты — это и есть готовая сборка.
 
@@ -203,10 +244,10 @@ tools/build_darkos.sh
 | `host/build_all.py` | `--profile switch\|darkos`; для `darkos` собирает ELF и раскладывает `ports/…` (`make_port_dist`) |
 | `host/darkos/IsaacRepentance.sh` | лаунчер PortMaster/dArkOS (LF): `control.txt`, `get_controls`, `PORTMASTER_FULLSCREEN=1`, `pm_finish`, сохранения внутри порта, профиль CPU/GPU |
 | `host/darkos/gamecontrollerdb.txt` | база SDL GameControllerDB |
-| `build-rg52.cmd` | вход «одна команда»: ставит Python и запускает автосборку |
-| `tools/rg52_build.py` | автосборка: проверка входа, скачивание инструментов, пайплайн, раскладка карты |
-| `tools/bootstrap_python.ps1` | скачивает закреплённый CPython 3.13 для `rg52_build.py` |
-| `tools/build_darkos_windows.ps1` | старый вход с именованными параметрами, теперь обёртка над `build-rg52.cmd` |
+| `build.cmd` | вход «одна команда»: ставит Python и запускает автосборку |
+| `tools/build_port.py` | автосборка: проверка входа, скачивание инструментов, пайплайн, раскладка карты |
+| `tools/bootstrap_python.ps1` | скачивает закреплённый CPython 3.13 для `build_port.py` |
+| `tools/build_darkos_windows.ps1` | старый вход с именованными параметрами, теперь обёртка над `build.cmd` |
 | `tools/build_darkos.sh` | то же в Linux/Docker |
 | `tools/fetch_arm64_libs.py` | распаковка arm64-заголовков и библиотек из .deb |
 | `tools/zigcc.c`, `tools/bin/zigcc.exe` | gcc-совместимый драйвер `zig cc` (собирается утилитой из `zigcc.c`) |

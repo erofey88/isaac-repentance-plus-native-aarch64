@@ -2,8 +2,8 @@ $ErrorActionPreference = 'Stop'
 $src = 'D:\aZATI\AI\chats\project1\isaac-build-rg52\out\sd-card\ports'
 $targets = @(
   'J:\ports',
-  'D:\aZATI\AI\chats\project1\dist_darkos_rg52mini\ports',
-  'D:\aZATI\AI\chats\project1\isaac-switch-native\dist_darkos_rg52mini\ports'
+  'D:\aZATI\AI\chats\project1\dist_aarch64\ports',
+  'D:\aZATI\AI\chats\project1\isaac-switch-native\dist_aarch64\ports'
 )
 $bin = Join-Path $src 'isaac-repentance\isaac.aarch64'
 $segs = Join-Path $src 'isaac-repentance\isaac.segs.bin'

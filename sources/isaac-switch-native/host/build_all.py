@@ -575,12 +575,13 @@ def make_port_dist(index: Path, bundle: Path, exe: Path, segs: Path, dist: Path)
         "and crash.txt (a crash dump). Send them if the game runs slowly or closes.\n",
         encoding="utf-8", newline="\n")
     (dist / "УСТАНОВКА.txt").write_text(
-        "The Binding of Isaac: Repentance+ — нативный порт для AISLPC RG52 Mini (dArkOS)\n"
-        "=============================================================================\n"
+        "The Binding of Isaac: Repentance+ — нативный порт для aarch64 Linux (dArkOS / ArkOS)\n"
+        "==================================================================================\n"
         "\n"
         "Что это: The Binding of Isaac: Repentance+ v1.9.7.20, пересобранный под\n"
-        "aarch64: SDL2 + OpenGL ES 3.0 (KMSDRM, Mali-G52), OpenAL Soft. Внутренний\n"
-        "кадр 960x540 растягивается с полями в 1280x720.\n"
+        "aarch64: SDL2 + OpenGL ES 3.0 (KMSDRM), OpenAL Soft. Внутренний кадр 960x540\n"
+        "растягивается с полями до разрешения экрана; на RG52 Mini это 1280x720.\n"
+        "Проверено пока только на AISLPC RG52 Mini (RK3562, Mali-G52).\n"
         "\n"
         "Установка\n"
         "---------\n"
@@ -627,7 +628,7 @@ def make_port_dist(index: Path, bundle: Path, exe: Path, segs: Path, dist: Path)
         "адреса и хуки привязаны к этому исполняемому файлу. Файлы guest/ уже взяты\n"
         "из вашей копии, отдельно игра не нужна.\n"
         "\n"
-        "Подробности: DARKOS-RG52MINI.md в репозитории isaac-switch-native.\n",
+        "Подробности: DARKOS-AARCH64.md в репозитории isaac-switch-native.\n",
         encoding="utf-8", newline="\n")
     return len(rows)
 

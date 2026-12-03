@@ -1,6 +1,6 @@
 #!/bin/bash
 # The Binding of Isaac: Repentance+ (v1.9.7.20), native recompilation for
-# dArkOS / ArkOS on the AISLPC RG52 Mini (RK3562, aarch64, KMSDRM).
+# aarch64 Linux handhelds (dArkOS / ArkOS, PortMaster, KMSDRM).
 #
 # The binary expects the memory image and the game files next to it:
 #   isaac.aarch64 isaac.segs.bin ./guest main

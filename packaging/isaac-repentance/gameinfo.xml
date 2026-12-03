@@ -7,7 +7,7 @@
 
 Isaac is a roguelike dungeon crawler. You play as Isaac, a boy who escapes into the basement and fights through randomly generated floors of monsters, items and bosses.
 
-The game files are not included. You must own the Steam version, v1.9.7.20 (build 26934614), and build the port from that copy with build-rg52.cmd.</desc>
+The game files are not included. You must own the Steam version, v1.9.7.20 (build 26934614), and build the port from that copy with build.cmd. Tested only on the AISLPC RG52 Mini so far; other aarch64 Linux devices with glibc 2.29+, KMSDRM and OpenGL ES 3.0 may work but are untested.</desc>
     <releasedate>20261203T000000</releasedate>
     <developer>Edmund McMillen, Florian Himsl, Nicalis</developer>
     <publisher>Nicalis</publisher>

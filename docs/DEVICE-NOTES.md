@@ -1,7 +1,9 @@
-# RG52 Mini notes
+# Device notes: AISLPC RG52 Mini
 
-These are the measurements and settings behind the defaults in
-`packaging/IsaacRepentance.sh`.
+The RG52 Mini is the **only device this port has been tested on**. These are
+the measurements and settings behind the defaults in
+`packaging/IsaacRepentance.sh`. For other hardware, see
+[../COMPATIBILITY.md](../COMPATIBILITY.md); that list is theoretical.
 
 ## Frame pipeline
 
@@ -11,7 +13,8 @@ submits and presents the last one. On the RG52 Mini at 960x540 this takes the
 frame time from about 30 fps on one thread to about 57 fps with the render
 thread.
 
-`ISAAC_NATIVE_GLQ_WINDOW=0` goes back to the old single-thread path.
+`ISAAC_NATIVE_GLQ=0` goes back to the old single-thread path. The render
+thread is on by default.
 
 ## VSync
 
@@ -23,9 +26,10 @@ paced flips.
 
 ## Resolution
 
-The game draws at 960x540 and the GPU upscales to the 1280x720 panel. This is
-the fastest option on the Mali-G52. `ISAAC_NATIVE_SCALE` changes the internal
-scale; 1.0 is the tested default.
+The game draws at 960x540 and `present()` fits that into the panel with black
+bars, preserving 16:9. On the 1280x720 RG52 Mini the picture fills the screen;
+on a 4:3 panel it would be 640x360 or 720x405 with bars. The internal size is
+fixed; there is no scale setting.
 
 ## Governors
 

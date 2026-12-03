@@ -52,10 +52,13 @@ is needed). [PLAYING.md](PLAYING.md) has the details.
 
 The same build with one Docker command is in [GUIDE.md](GUIDE.md).
 
-For the dArkOS / AISLPC RG52 Mini handheld there is a Windows autopilot that
-needs only your game folder: `build-rg52.cmd` downloads the rest (Python, Zig,
-Git, the upstream sources, Lua, the arm64 libraries) and leaves a card-ready
-PortMaster folder. See [DARKOS-RG52MINI.md](DARKOS-RG52MINI.md).
+For aarch64 Linux handhelds that use PortMaster (dArkOS, ArkOS, muOS, JELOS and
+similar) there is a Windows autopilot that needs only your game folder:
+`build.cmd` downloads the rest (Python, Zig, Git, the upstream sources, Lua,
+the arm64 libraries) and leaves a card-ready PortMaster folder. It has been
+tested only on the AISLPC RG52 Mini so far; see
+[DARKOS-AARCH64.md](DARKOS-AARCH64.md), which also lists the other devices it
+should work on in theory.
 
 ## Documentation
 
@@ -64,6 +67,7 @@ PortMaster folder. See [DARKOS-RG52MINI.md](DARKOS-RG52MINI.md).
 | [host/builder/README.md](host/builder/README.md) | The builder program: download, the six pages, the command line, how it works |
 | [GUIDE.md](GUIDE.md) | The same build with Docker and one command |
 | [BUILDING.md](BUILDING.md) | Requirements, the upstream pipeline, the PC build and the Switch NRO, by hand |
+| [DARKOS-AARCH64.md](DARKOS-AARCH64.md) | The aarch64 Linux / PortMaster build (`build.cmd`), measured results, compatibility and the devices it should work on |
 | [PLAYING.md](PLAYING.md) | Installing on the Switch, controls, `settings.ini`, PC saves, adding and toggling mods, playing on PC, troubleshooting |
 | [STEAM-CLOUD.md](STEAM-CLOUD.md) | Steam sign-in and Cloud saves from the console: how it works, what was measured, what does not work yet, the risks, and building without it |
 | [DESIGN.md](DESIGN.md) | How the host works, what was changed and why, and what was measured on hardware |

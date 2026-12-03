@@ -1,4 +1,4 @@
-# Fetches the pinned CPython that tools/rg52_build.py runs on.
+# Fetches the pinned CPython that tools/build_port.py runs on.
 #
 # Windows has no Python by default and pypcode ships one wheel per CPython
 # version, so a known interpreter is downloaded once into <Tools>\python.

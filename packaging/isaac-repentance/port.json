@@ -11,10 +11,10 @@
     "porter": [
       "erofey88"
     ],
-    "desc": "The Binding of Isaac: Repentance+ running as native aarch64 code on the AISLPC RG52 Mini (dArkOS/ArkOS). The game's own x86-64 executable is statically recompiled to C and built for ARM; there is no x86 emulator inside.",
+    "desc": "The Binding of Isaac: Repentance+ running as native aarch64 code on aarch64 Linux handhelds (dArkOS, ArkOS, muOS, JELOS and similar PortMaster setups). The game's own x86-64 executable is statically recompiled to C and built for ARM; there is no x86 emulator inside. Tested only on the AISLPC RG52 Mini so far; other aarch64 devices with glibc 2.29+, KMSDRM and OpenGL ES 3.0 should work but are untested.",
     "desc_md": null,
-    "inst": "You must own The Binding of Isaac: Rebirth with all DLC up to Repentance+ v1.9.7.20 (Steam build 26934614). Build the port from your own copy with build-rg52.cmd, or copy your own build's isaac.aarch64, isaac.segs.bin, guest/ and libs.aarch64/ into ports/isaac-repentance/. The launcher starts the game directly and does not check the game files.",
-    "inst_md": "You must own **The Binding of Isaac: Rebirth** with all DLC up to **Repentance+**, version **1.9.7.20** (Steam build **26934614**).\n\nBuild the port from your own copy with `build-rg52.cmd` (see `BUILDING.md`). If you already have a build, copy `isaac.aarch64`, `isaac.segs.bin`, `guest/` and `libs.aarch64/` into `ports/isaac-repentance/`, next to `IsaacRepentance.sh`.\n\nThe launcher starts the game directly; it does not hash-check the game files.",
+    "inst": "You must own The Binding of Isaac: Rebirth with all DLC up to Repentance+ v1.9.7.20 (Steam build 26934614). Build the port from your own copy with build.cmd, or copy your own build's isaac.aarch64, isaac.segs.bin, guest/ and libs.aarch64/ into ports/isaac-repentance/. The launcher starts the game directly and does not check the game files.",
+    "inst_md": "You must own **The Binding of Isaac: Rebirth** with all DLC up to **Repentance+**, version **1.9.7.20** (Steam build **26934614**).\n\nBuild the port from your own copy with `build.cmd` (see `BUILDING.md`). If you already have a build, copy `isaac.aarch64`, `isaac.segs.bin`, `guest/` and `libs.aarch64/` into `ports/isaac-repentance/`, next to `IsaacRepentance.sh`.\n\nThe launcher starts the game directly; it does not hash-check the game files.",
     "genres": [
       "action",
       "rpg"

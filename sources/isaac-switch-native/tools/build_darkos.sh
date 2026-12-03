@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Build the dArkOS / ArkOS PortMaster folder for the AISLPC RG52 Mini from
-# your own Steam copy of The Binding of Isaac: Repentance+.
+# Build the dArkOS / ArkOS PortMaster folder from your own Steam copy of
+# The Binding of Isaac: Repentance+.
 #
 # Run this on Linux or inside WSL2 (Docker Desktop must be running):
 #
@@ -19,7 +19,7 @@ EXE="${EXE:-$REPO/input/isaac-ng.unpacked.exe}"
 IMAGE="${IMAGE:-isaac-darkos}"
 JOBS="${JOBS:-$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)}"
 WORK="$REPO/isaac-build"
-DIST="$REPO/dist_darkos_rg52mini"
+DIST="$REPO/dist_aarch64"
 PE_SHA_19717="b4743967f3d31050f7b4222e42ac6beae6a0b7850b1f1adaac07ef7b94d01ec8"
 
 say() { printf '\n== %s\n' "$*"; }
